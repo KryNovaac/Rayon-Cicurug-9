@@ -11,6 +11,7 @@ async function main() {
     update: {},
     create: {
       email: 'admin@smkwikrama.sch.id',
+      nis: 'ADMIN',
       name: 'Super Admin',
       password: adminPassword,
       role: 'admin',
@@ -28,6 +29,7 @@ async function main() {
     update: {},
     create: {
       email: 'pembimbing@smkwikrama.sch.id',
+      nis: 'TEACHER',
       name: 'Ibu Guru Pembimbing',
       password: teacherPassword,
       role: 'teacher',
