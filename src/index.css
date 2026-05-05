@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply antialiased transition-colors duration-300;
+  }
+}
+
+/* Light mode overrides for specific elements that aren't purely tailwind-utility based */
+.light .bg-zinc-950 { @apply bg-white; }
+.light .bg-zinc-900 { @apply bg-zinc-50; }
+.light .bg-zinc-900\/50 { @apply bg-zinc-100/50; }
+.light .bg-zinc-950\/50 { @apply bg-white/50; }
+.light .border-zinc-800 { @apply border-zinc-200; }
+.light .text-zinc-100 { @apply text-zinc-900; }
+.light .text-zinc-400 { @apply text-zinc-500; }
+.light .text-zinc-500 { @apply text-zinc-400; }
+.light .bg-zinc-800 { @apply bg-zinc-200; }
+.light .hover\:bg-zinc-800:hover { @apply bg-zinc-200; }
+.light .focus\:ring-zinc-700:focus { @apply ring-zinc-300; }
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-100% - 1.5rem)); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-scroll {
+  display: flex;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+}
+
+.animate-shake {
+  animation: shake 0.2s ease-in-out;
+}
+
+.pause {
+  animation-play-state: paused;
+}

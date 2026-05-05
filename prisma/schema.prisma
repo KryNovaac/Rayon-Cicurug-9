@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URI")
+}
+
+model User {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  nis          String?       @unique
+  name         String
+  email        String        @unique
+  password     String
+  role         String        @default("student")
+  isApproved   Boolean       @default(false)
+  batch        Int?
+  major        String?
+  isAlumni     Boolean       @default(false)
+  bio          String        @default("")
+  photoURL     String        @default("")
+  socialLinks  SocialLinks?
+  createdAt    DateTime      @default(now())
+  posts        Post[]
+  achievements Achievement[]
+  activities   Activity[]
+}
+
+type SocialLinks {
+  instagram String @default("")
+  linkedin  String @default("")
+}
+
+model Post {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  authorId   String   @db.ObjectId
+  author     User     @relation(fields: [authorId], references: [id])
+  authorName String
+  content    String
+  imageUrl   String?
+  likes      String[] @default([])
+  createdAt  DateTime @default(now())
+}
+
+model Achievement {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  studentName String
+  description String
+  imageUrl    String?
+  date        String
+  category    String
+  addedById   String?  @db.ObjectId
+  addedBy     User?    @relation(fields: [addedById], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model Activity {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  imageUrl    String?
+  date        String
+  addedById   String?  @db.ObjectId
+  addedBy     User?    @relation(fields: [addedById], references: [id])
+  createdAt   DateTime @default(now())
+}
